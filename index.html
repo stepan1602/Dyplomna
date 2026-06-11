@@ -8,9 +8,9 @@
 <style>
   :root {
     --black: #0a0a0a;
-    --yellow: #F97316;
-    --yellow-light: #FFEDD5;
-    --yellow-dark: #EA580C;
+    --orange: #F97316;
+    --orange-light: #FFEDD5;
+    --orange-dark: #EA580C;
     --white: #FAFAFA;
     --gray: #1a1a1a;
     --gray2: #2a2a2a;
@@ -18,9 +18,12 @@
     --text-muted: #888;
     --card-bg: #141414;
     --border: #2a2a2a;
+    --orange-rgb: 249, 115, 22;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+
   body {
     background: var(--black);
     color: var(--white);
@@ -28,6 +31,7 @@
     min-height: 100vh;
     overflow-x: hidden;
   }
+
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     background: rgba(10,10,10,0.92);
@@ -37,274 +41,209 @@
     height: 64px;
     display: flex; align-items: center; justify-content: space-between;
   }
+
   .logo {
     font-family: 'Unbounded', sans-serif;
     font-size: 1.1rem; font-weight: 900;
     display: flex; align-items: center; gap: 8px;
     text-decoration: none; color: var(--white);
   }
-  .logo span { color: var(--yellow); }
-
-  .logo-img {
-    height: 38px;
-    width: auto;
-    display: block;
-    border-radius: 8px;
-  }
+  .logo span { color: var(--orange); }
+  .logo-img { height: 38px; width: auto; display: block; border-radius: 8px; }
 
   .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem; font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--yellow); }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+
   .nav-right { display: flex; gap: 1rem; align-items: center; }
+
   .btn-outline {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--white);
-    padding: 8px 18px; border-radius: 8px;
-    font-size: 0.85rem; cursor: pointer; font-family: 'Inter', sans-serif;
-    transition: all 0.2s;
+    border: 1px solid var(--border); background: transparent; color: var(--white);
+    padding: 8px 18px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
   }
-  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
-  .btn-yellow {
-    background: var(--yellow);
-    color: var(--black);
-    border: none;
-    padding: 8px 18px; border-radius: 8px;
-    font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.2s;
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  .btn-orange {
+    background: var(--orange); color: var(--black); border: none;
+    padding: 8px 18px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s;
   }
-  .btn-yellow:hover { background: var(--yellow-dark); transform: translateY(-1px); color: var(--white); }
-  .hero {
-    padding: 140px 2rem 80px;
-    max-width: 1200px; margin: 0 auto;
-  }
+  .btn-orange:hover { background: var(--orange-dark); transform: translateY(-1px); color: var(--white); }
+
+  .hero { padding: 140px 2rem 80px; max-width: 1200px; margin: 0 auto; }
   .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(249, 115, 22, 0.12);
-    border: 1px solid rgba(249, 115, 22, 0.3);
-    color: var(--yellow);
-    padding: 6px 16px; border-radius: 100px;
-    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
-    margin-bottom: 2rem;
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.3); color: var(--orange); padding: 6px 16px;
+    border-radius: 100px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 2rem;
     animation: fadeUp 0.6s ease both;
   }
-  .hero h1 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
-    font-weight: 900;
-    line-height: 1.05;
-    margin-bottom: 1.5rem;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .hero h1 em { color: var(--yellow); font-style: normal; }
-  .hero p {
-    font-size: 1.1rem; color: var(--text-muted);
-    max-width: 560px; line-height: 1.7;
-    margin-bottom: 2.5rem;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-stats {
-    display: flex; gap: 2.5rem;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
+  .hero h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(2.2rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-stats { display: flex; gap: 2.5rem; animation: fadeUp 0.6s 0.3s ease both; }
   .stat { display: flex; flex-direction: column; gap: 2px; }
-  .stat-num {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 1.6rem; font-weight: 800; color: var(--yellow);
-  }
+  .stat-num { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--orange); }
   .stat-label { font-size: 0.78rem; color: var(--text-muted); }
 
-  .search-section {
-    background: var(--gray);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    position: sticky;
-    top: 64px;
-    z-index: 90;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+  .search-section { background: var(--gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; position: sticky; top: 64px; z-index: 90; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
   .search-section.scroll-down { transform: translateY(-150%); }
   .search-inner { max-width: 1200px; margin: 0 auto; }
   .search-bar { display: flex; gap: 12px; align-items: center; margin-bottom: 1rem; }
   .search-input-wrap { flex: 1; position: relative; }
-  .search-input-wrap svg {
-    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
-    color: var(--text-muted);
-  }
-  #searchInput {
-    width: 100%; background: var(--card-bg); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px 16px 14px 48px; color: var(--white);
-    font-size: 1rem; font-family: 'Inter', sans-serif; outline: none; transition: border 0.2s;
-  }
-  #searchInput:focus { border-color: var(--yellow); }
+  .search-input-wrap svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+  #searchInput { width: 100%; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 14px 48px; color: var(--white); font-size: 1rem; font-family: 'Inter', sans-serif; outline: none; transition: border 0.2s; }
+  #searchInput:focus { border-color: var(--orange); }
   #searchInput::placeholder { color: var(--text-muted); }
-  .search-btn {
-    background: var(--yellow); color: var(--black); border: none; padding: 14px 28px;
-    border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    font-family: 'Inter', sans-serif; white-space: nowrap; transition: all 0.2s;
-  }
-  .search-btn:hover { background: var(--yellow-dark); transform: translateY(-1px); color: var(--white); }
+  .search-btn { background: var(--orange); color: var(--black); border: none; padding: 14px 28px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; transition: all 0.2s; }
+  .search-btn:hover { background: var(--orange-dark); transform: translateY(-1px); color: var(--white); }
+
   .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .filter-label { font-size: 0.8rem; color: var(--text-muted); margin-right: 4px; }
-  .filter-chip {
-    padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border);
-    background: transparent; color: var(--white); font-size: 0.82rem; cursor: pointer;
-    font-family: 'Inter', sans-serif; transition: all 0.2s;
-  }
-  .filter-chip:hover { border-color: var(--yellow); color: var(--yellow); }
-  .filter-chip.active { background: var(--yellow); color: var(--black); border-color: var(--yellow); font-weight: 600; }
+  .filter-chip { padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border); background: transparent; color: var(--white); font-size: 0.82rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .filter-chip:hover { border-color: var(--orange); color: var(--orange); }
+  .filter-chip.active { background: var(--orange); color: var(--black); border-color: var(--orange); font-weight: 600; }
   .filter-sep { width: 1px; height: 20px; background: var(--border); }
-  select.filter-select {
-    background: var(--card-bg); color: var(--white); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-family: 'Inter', sans-serif;
-    cursor: pointer; outline: none; transition: border 0.2s;
-  }
-  select.filter-select:hover { border-color: var(--yellow); }
+  select.filter-select { background: var(--card-bg); color: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; transition: border 0.2s; }
+  select.filter-select:hover { border-color: var(--orange); }
+
   .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 
+  .gender-toggle {
+    display: flex; gap: 4px; margin-bottom: 2rem; background: var(--card-bg);
+    padding: 6px; border-radius: 12px; border: 1px solid var(--border); width: fit-content;
+  }
+  .gender-btn {
+    background: transparent; color: var(--text-muted); border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .gender-btn:hover { color: var(--white); }
+  .gender-btn.active { background: var(--orange); color: var(--black); }
+
   .categories {
-    display: flex; gap: 12px; overflow-x: auto; padding-bottom: 1rem;
-    margin-bottom: 2rem; scrollbar-width: none;
+    display: flex; gap: 14px; overflow-x: auto; padding: 10px 0 25px;
+    margin-bottom: 1.5rem; scrollbar-width: none;
   }
   .categories::-webkit-scrollbar { display: none; }
+
   .cat-card {
     flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 20px; cursor: pointer; transition: all 0.2s;
-    display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 100px;
+    border-radius: 100px; /* Робимо їх овальними */
+    padding: 12px 28px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; align-items: center; justify-content: center;
   }
-  .cat-card:hover { border-color: var(--yellow); transform: translateY(-2px); }
-  .cat-card.active { border-color: var(--yellow); background: rgba(249, 115, 22, 0.08); }
-  .cat-icon-svg {
-    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-    color: var(--text-muted); transition: color 0.2s;
+  .cat-card:hover {
+    border-color: var(--orange);
+    background: rgba(249, 115, 22, 0.05);
+    transform: translateY(-3px);
   }
-  .cat-card:hover .cat-icon-svg { color: var(--yellow); }
-  .cat-card.active .cat-icon-svg { color: var(--yellow); }
-  .cat-icon-svg svg { width: 100%; height: 100%; }
-  .cat-name { font-size: 0.78rem; font-weight: 600; color: var(--white); text-align: center; }
+  .cat-card.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+  }
+  .cat-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    transition: color 0.3s;
+    letter-spacing: 0.02em;
+  }
+  .cat-card:hover .cat-name { color: var(--orange); }
+  .cat-card.active .cat-name { color: var(--black); font-weight: 800; }
 
   .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
   .section-title { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 700; }
-  .section-title span { color: var(--yellow); }
+  .section-title span { color: var(--orange); }
   .result-count { font-size: 0.8rem; color: var(--text-muted); }
 
   .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .product-card {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; cursor: pointer; transition: all 0.25s; position: relative;
-    display: flex; flex-direction: column; height: 100%;
-  }
-  .product-card:hover { border-color: var(--yellow); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(249, 115, 22, 0.1); }
+  .product-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: all 0.25s; position: relative; display: flex; flex-direction: column; height: 100%; }
+  .product-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(249, 115, 22, 0.1); }
+  .product-image { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; background: var(--gray2); border-bottom: 1px solid var(--border); }
+  .modal-image { width: 100%; aspect-ratio: 3/4; object-fit: contain; border-radius: 12px; margin-bottom: 1.5rem; background: var(--gray2); }
 
-  .product-image {
-    width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
-    background: var(--gray2); border-bottom: 1px solid var(--border);
-  }
-  .modal-image {
-    width: 100%; aspect-ratio: 3/4; object-fit: contain; border-radius: 12px;
-    margin-bottom: 1.5rem; background: var(--gray2);
-  }
-
-  .product-badge {
-    position: absolute; top: 12px; left: 12px; background: var(--yellow); color: var(--white);
-    font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 100px;
-    font-family: 'Unbounded', sans-serif;
-  }
+  .product-badge { position: absolute; top: 12px; left: 12px; background: var(--orange); color: var(--white); font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 100px; font-family: 'Unbounded', sans-serif; }
   .product-badge.sale { background: #ff4444; color: #fff; }
   .product-badge.new { background: #00e676; color: #000; }
-  .fav-btn {
-    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
-    background: rgba(10,10,10,0.7); border: 1px solid var(--border); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px;
-    transition: all 0.2s; color: var(--text-muted); z-index: 5;
-  }
-  .fav-btn:hover { background: rgba(249, 115, 22, 0.2); border-color: var(--yellow); color: var(--yellow); }
+  .fav-btn { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; background: rgba(10,10,10,0.7); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; transition: all 0.2s; color: var(--text-muted); z-index: 5; }
+  .fav-btn:hover { background: rgba(249, 115, 22, 0.2); border-color: var(--orange); color: var(--orange); }
   .fav-btn.active { color: #ff4444; border-color: #ff4444; background: rgba(255,68,68,0.15); }
+
   .product-info { padding: 14px 16px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;}
-  .product-store { font-size: 0.72rem; color: var(--yellow); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .product-store { font-size: 0.72rem; color: var(--orange); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
   .product-name { font-size: 0.9rem; font-weight: 500; line-height: 1.4; color: var(--white); margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto;}
   .price-block { display: flex; flex-direction: column; gap: 2px; }
-  .price-current { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--yellow); }
+  .price-current { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--orange); }
   .price-old { font-size: 0.78rem; color: var(--text-muted); text-decoration: line-through; }
-  .discount-badge { background: rgba(255,68,68,0.15); color: #ff6b6b; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-  .buy-btn {
-    background: var(--yellow); color: var(--black); border: none; padding: 8px 16px;
-    border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    font-family: 'Inter', sans-serif; transition: all 0.2s; white-space: nowrap; text-decoration: none;
-  }
-  .buy-btn:hover { background: var(--yellow-dark); color: var(--white);}
+  .buy-btn { background: var(--orange); color: var(--black); border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; white-space: nowrap; text-decoration: none; }
+  .buy-btn:hover { background: var(--orange-dark); color: var(--white);}
+
   .stores-section { margin: 3rem 0; }
   .stores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-  .store-card {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s;
-  }
-  .store-card:hover { border-color: var(--yellow); transform: translateY(-2px); }
-  .store-card.active { border-color: var(--yellow); background: rgba(249, 115, 22, 0.06); }
+  .store-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .store-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .store-card.active { border-color: var(--orange); background: rgba(249, 115, 22, 0.06); }
   .store-logo { font-size: 1.8rem; margin-bottom: 8px; }
   .store-name { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
   .store-count { font-size: 0.75rem; color: var(--text-muted); }
-  .modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1rem;
-  }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1rem; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--gray); border: 1px solid var(--border); border-radius: 20px;
-    max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem;
-    position: relative; animation: modalIn 0.3s ease;
-  }
+  .modal { background: var(--gray); border: 1px solid var(--border); border-radius: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative; animation: modalIn 0.3s ease; }
   @keyframes modalIn { from { transform: scale(0.95) translateY(10px); opacity: 0; } }
-  .modal-close {
-    position: absolute; top: 1rem; right: 1rem; background: var(--card-bg); border: 1px solid var(--border);
-    border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center;
-    justify-content: center; cursor: pointer; color: var(--text-muted); font-size: 18px; transition: all 0.2s;
-  }
-  .modal-close:hover { color: var(--white); border-color: var(--yellow); }
-  .modal-store { font-size: 0.8rem; color: var(--yellow); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: 18px; transition: all 0.2s; }
+  .modal-close:hover { color: var(--white); border-color: var(--orange); }
+  .modal-store { font-size: 0.8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
   .modal-name { font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3; }
   .modal-price-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
-  .modal-price { font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 900; color: var(--yellow); }
+  .modal-price { font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 900; color: var(--orange); }
   .modal-old-price { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; }
   .modal-discount { background: #ff4444; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
   .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .modal-tag {
-    background: var(--card-bg); border: 1px solid var(--border); padding: 4px 12px;
-    border-radius: 100px; font-size: 0.78rem; color: var(--text-muted);
-  }
+  .modal-tag { background: var(--card-bg); border: 1px solid var(--border); padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; color: var(--text-muted); }
   .modal-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
   .modal-actions { display: flex; gap: 12px; }
-  .modal-buy {
-    flex: 1; background: var(--yellow); color: var(--black); border: none; padding: 14px;
-    border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    font-family: 'Inter', sans-serif; transition: all 0.2s; text-align: center; text-decoration: none;
-  }
-  .modal-buy:hover { background: var(--yellow-dark); color: var(--white); }
-  .modal-save {
-    background: transparent; border: 1px solid var(--border); color: var(--white); padding: 14px 20px;
-    border-radius: 12px; font-size: 1rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s;
-  }
-  .modal-save:hover { border-color: var(--yellow); color: var(--yellow); }
-  .toast {
-    position: fixed; bottom: 2rem; right: 2rem; z-index: 500; background: var(--yellow);
-    color: var(--black); padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
-    transform: translateY(100px); opacity: 0; transition: all 0.3s;
-  }
+  .modal-buy { flex: 1; background: var(--orange); color: var(--black); border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; text-align: center; text-decoration: none; }
+  .modal-buy:hover { background: var(--orange-dark); color: var(--white); }
+  .modal-save { background: transparent; border: 1px solid var(--border); color: var(--white); padding: 14px 20px; border-radius: 12px; font-size: 1rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .modal-save:hover { border-color: var(--orange); color: var(--orange); }
+
+  .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 500; background: var(--orange); color: var(--black); padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; transform: translateY(100px); opacity: 0; transition: all 0.3s; }
   .toast.show { transform: translateY(0); opacity: 1; }
   .empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-muted); grid-column: 1/-1; }
   .empty-state-icon { font-size: 4rem; margin-bottom: 1rem; }
   .fade-in { animation: fadeUp 0.4s ease both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   footer { border-top: 1px solid var(--border); padding: 2rem; margin-top: 4rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
-  footer span { color: var(--yellow); }
+  footer span { color: var(--orange); }
+
+  .auth-modal { max-width: 400px !important; padding: 2.5rem 2rem !important; margin: 0 auto !important; }
+  .auth-tabs { display: flex !important; gap: 1.5rem !important; margin-bottom: 1.5rem !important; border-bottom: 1px solid var(--border) !important; padding-bottom: 10px !important; background: transparent !important; }
+  .auth-tab { background: none !important; border: none !important; color: var(--text-muted) !important; font-size: 1.1rem !important; font-family: 'Inter', sans-serif !important; cursor: pointer !important; padding-bottom: 5px !important; transition: all 0.2s !important; }
+  .auth-tab:hover { color: var(--white) !important; }
+  .auth-tab.active { color: var(--orange) !important; border-bottom: 2px solid var(--orange) !important; font-weight: 600 !important; background: none !important; }
+  #authForm { display: flex !important; flex-direction: column !important; width: 100% !important; }
+  .auth-input { display: block !important; width: 100% !important; box-sizing: border-box !important; background: var(--card-bg) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; padding: 14px !important; color: var(--white) !important; font-size: 1rem !important; font-family: 'Inter', sans-serif !important; outline: none !important; margin-bottom: 1rem !important; transition: border 0.2s !important; }
+  .auth-input:focus { border-color: var(--orange) !important; }
+
+  .bonus-card { background: var(--card-bg); padding: 1rem; border-radius: 12px; border: 1px solid var(--orange); margin: 1rem 0; display: flex; justify-content: space-between; align-items: center; }
+  .history-item { padding: 8px 0; border-bottom: 1px solid var(--gray2); font-size: 0.85rem; }
+
+  .compare-table { margin-top: 2rem; background: var(--gray2); border-radius: 12px; padding: 1.5rem; }
+  .compare-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .compare-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: background 0.2s; border-radius: 8px; }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover { background: rgba(255, 255, 255, 0.05); padding: 12px 10px; margin: 0 -10px; }
+  .compare-row.best { border: 1px solid var(--orange); background: rgba(249, 115, 22, 0.1); padding: 12px; margin: 0 0 10px 0; }
+  .compare-store-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+  .compare-price { font-family: 'Unbounded', sans-serif; font-weight: 700; color: var(--orange); font-size: 1.1rem; }
+
   @media (max-width: 768px) {
     .nav-links { display: none; }
     .hero { padding: 100px 1rem 60px; }
@@ -312,6 +251,11 @@
     .search-section { padding: 1rem; }
     nav { padding: 0 1rem; }
     .main { padding: 1.5rem 1rem; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.8rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { flex-direction: column; }
   }
 </style>
 </head>
@@ -327,9 +271,9 @@
     <li><a href="#stores">Магазини</a></li>
     <li><a href="#" onclick="showToast('Скоро!')">Акції</a></li>
   </ul>
-  <div class="nav-right">
-    <button class="btn-outline" onclick="showToast('Авторизація скоро!')">Увійти</button>
-    <button class="btn-yellow" onclick="showToast('Реєстрація скоро!')">Реєстрація</button>
+  <div class="nav-right" id="navAuth">
+    <button class="btn-outline" onclick="openAuthModal('login')">Увійти</button>
+    <button class="btn-orange" onclick="openAuthModal('register')">Реєстрація</button>
   </div>
 </nav>
 
@@ -377,37 +321,38 @@
 </section>
 
 <main class="main">
+  <div class="gender-toggle">
+    <button class="gender-btn active" onclick="filterGender('all', this)">Всі</button>
+    <button class="gender-btn" onclick="filterGender('men', this)">Чоловіче</button>
+    <button class="gender-btn" onclick="filterGender('women', this)">Жіноче</button>
+  </div>
+
   <div class="categories" id="catStrip">
     <div class="cat-card active" onclick="filterCategory('all', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg></div>
       <div class="cat-name">Всі</div>
     </div>
     <div class="cat-card" onclick="filterCategory('jackets', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 2 7 3 6.5 6L5 11l-2 1v9h5v-6h8v6h5v-9l-2-1-1.5-5C17 3 15 2 12 2zm0 2c1.8 0 2.8.8 3.2 3h-6.4c.4-2.2 1.4-3 3.2-3z"/></svg></div>
       <div class="cat-name">Куртки</div>
     </div>
     <div class="cat-card" onclick="filterCategory('tshirts', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6l-4-3-5 2-5-2-4 3 2 5v11h14V11l2-5zm-9 1l-3-1v3H7v2h2v10h6V11h2V9h-2V6l-3 1z"/></svg></div>
       <div class="cat-name">Футболки</div>
     </div>
     <div class="cat-card" onclick="filterCategory('jeans', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2c-1.1 0-2 .9-2 2v18h5v-9h6v9h5V4c0-1.1-.9-2-2-2H6zm2 3h8v2H8V5z"/></svg></div>
       <div class="cat-name">Джинси</div>
     </div>
+    <div class="cat-card" onclick="filterCategory('pants', null, this)">
+      <div class="cat-name">Штани</div>
+    </div>
     <div class="cat-card" onclick="filterCategory('sneakers', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 14.2l-3-3c-.6-.6-1.5-.7-2.3-.3l-3.3 1.7L9 11l2-4-1.4-1.4c-1.3-1.3-3.4-1.3-4.7 0L2 8.5v3.6c0 1.2.7 2.3 1.8 2.8l12.4 5.3c.7.3 1.5.1 2-.4l3.5-3.5c.5-.6.5-1.5-.3-2.1z"/></svg></div>
       <div class="cat-name">Взуття</div>
     </div>
     <div class="cat-card" onclick="filterCategory('hoodies', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9l-3 4v8h20v-8l-3-4c0-4-3-7-7-7zm0 2c2.8 0 5 2.2 5 5v2H7V9c0-2.8 2.2-5 5-5zM5 15h14v5H5v-5z"/></svg></div>
       <div class="cat-name">Худі</div>
     </div>
     <div class="cat-card" onclick="filterCategory('dresses', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L8 6v5l-4 4v5h20v-5l-4-4V6l-4-4zm-2 5h4v3h-4V7zm-3 8h10l2 2v1H5v-1l2-2z"/></svg></div>
       <div class="cat-name">Сукні</div>
     </div>
     <div class="cat-card" onclick="filterCategory('accessories', null, this)">
-      <div class="cat-icon-svg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3zM4 2v6H2v2h20V8h-2V2H4zm14 6H6V4h12v4z"/></svg></div>
       <div class="cat-name">Аксесуари</div>
     </div>
   </div>
@@ -435,6 +380,40 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+  <div class="modal auth-modal">
+    <button class="modal-close" onclick="closeAuthModalDirect()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Вхід</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Реєстрація</button>
+    </div>
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <input type="text" id="authUsername" placeholder="Ім'я користувача (для реєстрації)" style="display:none;" class="auth-input">
+      <input type="email" id="authEmail" placeholder="Email" required class="auth-input">
+      <input type="password" id="authPassword" placeholder="Пароль" required class="auth-input">
+      <button type="submit" class="btn-orange" style="width:100%; margin-top:1rem; padding: 14px;" id="authSubmitBtn">Увійти</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="profileModal" onclick="closeProfileModalEvent(event)">
+  <div class="modal auth-modal">
+    <button class="modal-close" onclick="closeProfileModalDirect()">✕</button>
+    <h2 style="margin-bottom: 1.5rem;">Профіль</h2>
+    <div class="profile-info">
+      <p style="color: var(--text-muted);">Користувач: <b id="profUsername" style="color: var(--white);"></b></p>
+      <div class="bonus-card">
+        <span>Бонуси:</span>
+        <b id="profBonus" style="color: var(--orange); font-size: 1.5rem;">150 ₴</b>
+      </div>
+    </div>
+    <h3 style="margin: 1.5rem 0 1rem;">Історія переглядів</h3>
+    <div id="historyList" style="max-height: 200px; overflow-y: auto;">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Тут поки пусто...</p>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <footer>
@@ -442,226 +421,360 @@
 </footer>
 
 <script>
-const STORES = [
-  { id:'Staff', name:'Staff', logo:'🇺🇦', count:450 },
-  { id:'Zara', name:'Zara', logo:'Z', count:2100 },
-  { id:'H&M', name:'H&M', logo:'H&M', count:1890 },
-  { id:'Bershka', name:'Bershka', logo:'B', count:1050 },
-  { id:'Mango', name:'Mango', logo:'M', count:760 },
-  { id:'Cropp', name:'Cropp', logo:'C', count:920 }
-];
+  const STORES = [
+    {id: 'Staff', name: 'staff', logo: 'STAFF', count: 450},
+    {id: 'Zara', name: 'zara', logo: 'ZARA', count: 2100},
+    {id: 'H&M', name: 'H&M', logo: 'H&M', count: 1890},
+    {id: 'Bershka', name: 'bershka', logo: 'BERSHKA', count: 1050},
+    {id: 'Mango', name: 'mango', logo: 'MANGO', count: 760},
+    {id: 'Cropp', name: 'cropp', logo: 'CROPP', count: 920}
+  ];
 
-const ALL_PRODUCTS = [
-  { id:1, name:'Шорти Staff ca gray', store:'Staff', url:'https://www.staff-clothes.com/product/smb0240/?utm_source=google&utm_source=google&utm_medium=cpc&utm_campaign=21333507978&utm_content=&utm_term=&device=c&placement=&gad_source=1&gad_campaignid=21499348007&gbraid=0AAAAA9m3CS0RiwIqNzkXSqI9FO0w-paql&gclid=Cj0KCQjwrZTRBhDSARIsAHidYffYF98ZEnHceeqBbZXGVh9G8D16fdYwoc7VMEAQUDgajewxFLzdRvsaAl0QEALw_wcB&utm_history=W3sidXRtX3NvdXJjZSI6Imdvb2dsZSIsInV0bV9jYW1wYWlnbiI6IjIxNTAzNDE5MzQ4IiwidXRtX21lZGl1bSI6ImNwYyIsInRpbWVzdGFtcCI6MTc4MDg4MDE3MX0seyJ1dG1fc291cmNlIjoiZ29vZ2xlIiwidXRtX2NhbXBhaWduIjoiMjEzMzM1MDc5NzgiLCJ1dG1fbWVkaXVtIjoiY3BjIiwidGltZXN0YW1wIjoxNzgwODgwMTgzfV0%3D', price:820, oldPrice:900, image:'https://static.staff-clothes.com/uploads/media/image_product/0004/68/0d4766bddf964fbdbebc2917a701b697.jpeg', isNew:false, discount:true, discount_text: '-30%', colors:['dark gray'], sizes:['S','M','L','XL','XXL'], desc:'Легкі та водночас міцні шорти з прорізними кишенями та регульованим поясом зі шнурком забезпечують зручну посадку та вдале доповнення до різних образів.' },
-  { id:2, name:'Поло Staff white', store:'Staff', url:'https://www.staff-clothes.com/ua/polo-staff-white-ts0045/', price:600, cat:'tshirts', image:'https://static.staff-clothes.com/uploads/media/image_product/0004/64/423aec0d90904ff29ae353988d47f11c.jpeg', isNew:false, discount:true, discount_text: '-20%', colors:['white'], sizes:['S','M','XL'], desc:'Стильна поло завжди актуальна в будь-якому сезоні. Виріб прямого напівприталеного силуету та заниженим коміром чудово комбінується з будь-яким стилем одягу.' },
-  { id:3, name:'Демісезонна куртка Staff dyn black', store:'Staff', url:'https://www.staff-clothes.com/product/mbm0291/?utm_source=google&utm_source=google&utm_medium=cpc&utm_campaign=21333507978&utm_content=&utm_term=&device=c&placement=&gad_source=1&gad_campaignid=21499348007&gbraid=0AAAAA9m3CS0RiwIqNzkXSqI9FO0w-paql&gclid=Cj0KCQjwrZTRBhDSARIsAHidYfftvAurf9jNCxNbBWuIqV5mLB3pnbxRcWAJ-v-__s1K5N2O92pgJ2EaAi0MEALw_wcB&utm_history=W3sidXRtX3NvdXJjZSI6Imdvb2dsZSIsInV0bV9jYW1wYWlnbiI6IjIxNTAzNDE5MzQ4IiwidXRtX21lZGl1bSI6ImNwYyIsInRpbWVzdGFtcCI6MTc4MDg4MDE3MX0seyJ1dG1fc291cmNlIjoiZ29vZ2xlIiwidXRtX2NhbXBhaWduIjoiMjEzMzM1MDc5NzgiLCJ1dG1fbWVkaXVtIjoiY3BjIiwidGltZXN0YW1wIjoxNzgwODgwNzA1fV0%3D', price:1410, oldPrice:1790, cat:'jackets', image:'https://github.com/vlavadenko/temp_img_host/blob/main/products/staff_jacket_da_gray.jpg?raw=true', isNew:false, discount:true, discount_text: '-21%', colors:['gray'], sizes:['XS','S','M','L','XL','XXL'], desc:'Практична та тепла куртка на осінь/весну.' },
-  { id:4, name:'Куртка Staff my gray', store:'Staff', url:'https://www.staff-clothes.com/ua/kurtka-staff-my-gray-cw0120/', price:1210, oldPrice:1530, cat:'jackets', image:'https://static.staff-clothes.com/uploads/media/image_product/0004/43/826aa6e211794f33a0ed17e1a615f83f.jpeg', isNew:false, discount:true, discount_text: '-21%', colors:['black'], sizes:['S','M','L','XL','XXL'], desc:'Модель куртки прямого крою, що поєднує в собі класичний вуличний силует та сучасні теплоізоляційні матеріали. Поверхня куртки забезпечує базовий захист від вітру та вологи, зберігаючи при цьому легкість виробу. А класичний крій дозволяє вдало комбінувати її з різним стилем одягу.' },
-  { id:5, name:'Літній комплект футболка + шорти Staff raf milk & light brown oversize', store:'Staff', url:'https://www.staff-clothes.com/product/fot0926/?utm_source=google&utm_content=localstorage&utm_history=W3sidXRtX3NvdXJjZSI6Imdvb2dsZSIsInV0bV9jYW1wYWlnbiI6IjIxNTAzNDE5MzQ4IiwidXRtX21lZGl1bSI6ImNwYyIsInRpbWVzdGFtcCI6MTc4MDg4MDE3MX0seyJ1dG1fc291cmNlIjoiZ29vZ2xlIiwidXRtX2NhbXBhaWduIjoiMjEzMzM1MDc5NzgiLCJ1dG1fbWVkaXVtIjoiY3BjIiwidGltZXN0YW1wIjoxNzgwODgwMjgyfV0%3D', price:1390, oldPrice:1390, cat:'complect', image:'https://static.staff-clothes.com/uploads/media/image_product/0004/68/033ef65a71ce4f8199c219703d96bc26.jpeg', isNew:false, discount:true, discount_text: '-28%', colors:['молочний/світло-коричневий'], sizes:['34','36','38','40','42'], desc:'Літній комплект побудований на трендових архітектурних лініях крою та геометрії колор-блокінгу, що робить його яскравим представником сучасної вуличної моди. Футболка вільного об’єму забезпечує абсолютну свободу та розслабленість образу. А подовжені шорти мають комфортну посадку, що не обмежує рухів.' },
-  { id:6, name:'Базова футболка Loose Fit', store:'H&M', url:'https://www2.hm.com/uk_ua/productpage.0970819001.html', price:299, oldPrice:499, cat:'tshirts', image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['білий','чорний'], sizes:['S','M','L'], desc:'М\'яка бавовняна футболка.' },
-  { id:7, name:'Футболка з принтом Street', store:'Bershka', url:'https://www.bershka.com/ua/t-shirt-with-print-c0p123456789.html', price:349, oldPrice:null, cat:'tshirts', image:'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['чорний'], sizes:['S','M','L'], desc:'Стильна футболка з принтом.' },
-  { id:8, name:'Оверсайз футболка NYC', store:'Zara', url:'https://www.zara.com/ua/uk/oversized-t-shirt-nyc-p01234567.html', price:599, oldPrice:799, cat:'tshirts', image:'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['білий'], sizes:['S','M','L'], desc:'Трендова оверсайз-футболка.' },
-  { id:9, name:'Футболка з вишивкою Floral', store:'Mango', url:'https://shop.mango.com/ua/women/t-shirts/floral-tshirt_12345678.html', price:799, oldPrice:null, cat:'tshirts', image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['рожевий'], sizes:['S','M'], desc:'Ніжна футболка з квітковою вишивкою.' },
-  { id:10, name:'Скіні джинси Slim Fit', store:'H&M', url:'https://www2.hm.com/uk_ua/productpage.1023456001.html', price:899, oldPrice:1299, cat:'jeans', image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-30%', colors:['чорний'], sizes:['S','M','L'], desc:'Облягаючі джинси класичного крою.' },
-  { id:11, name:'Мом-джинси Vintage', store:'Bershka', url:'https://www.bershka.com/ua/vintage-mom-jeans-c0p987654321.html', price:1099, oldPrice:1499, cat:'jeans', image:'https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-26%', colors:['блакитний'], sizes:['36','38','40'], desc:'Трендові мом-джинси.' },
-  { id:12, name:'Джинси карго', store:'Cropp', url:'https://www.cropp.com/ua/uk/cargo-jeans-1234a-99x', price:1199, oldPrice:null, cat:'jeans', image:'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['хакі'], sizes:['S','M','L'], desc:'Джинси карго з кишенями.' },
-  { id:13, name:'Рвані джинси Urban', store:'Cropp', url:'https://www.cropp.com/ua/uk/ripped-jeans-5678b-55x', price:799, oldPrice:1099, cat:'jeans', image:'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['синій'], sizes:['S','M','L'], desc:'Молодіжні рвані джинси.' },
-  { id:14, name:'Бомбер Oversized', store:'Zara', url:'https://www.zara.com/ua/uk/oversized-bomber-jacket-p02345678.html', price:2499, oldPrice:3499, cat:'jackets', image:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-28%', colors:['чорний'], sizes:['M','L'], desc:'Стильний оверсайз бомбер.' },
-  { id:15, name:'Джинсова куртка', store:'H&M', url:'https://www2.hm.com/uk_ua/productpage.0897654002.html', price:1699, oldPrice:1999, cat:'jackets', image:'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['синій'], sizes:['S','M','L'], desc:'Класична джинсова куртка.' },
-  { id:16, name:'Пуховик Short Down', store:'Mango', url:'https://shop.mango.com/ua/women/jackets/short-down-jacket_98765432.html', price:3999, oldPrice:5499, cat:'jackets', image:'https://images.unsplash.com/photo-1544022613-e87ca75a3736?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-27%', colors:['бежевий'], sizes:['S','M'], desc:'Тепла коротка куртка-пуховик.' },
-  { id:17, name:'Косуха Faux Leather', store:'Bershka', url:'https://www.bershka.com/ua/faux-leather-biker-jacket-c0p11223344.html', price:1999, oldPrice:2799, cat:'jackets', image:'https://images.unsplash.com/photo-1520975954732-57dd22299614?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-28%', colors:['чорний'], sizes:['S','M','L'], desc:'Куртка-косуха з еко-шкіри.' },
-  { id:18, name:'Літня Мінісукня', store:'Zara', url:'https://www.zara.com/ua/uk/floral-mini-dress-p05555666.html', price:999, oldPrice:1399, cat:'dresses', image:'https://images.unsplash.com/photo-1515347619362-74ff97194165?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['рожевий'], sizes:['S','M'], desc:'Легка літня мінісукня.' },
-  { id:19, name:'Сукня-сорочка', store:'Mango', url:'https://shop.mango.com/ua/women/dresses/shirt-dress_11223344.html', price:1799, oldPrice:null, cat:'dresses', image:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['бежевий'], sizes:['M','L'], desc:'Сукня-сорочка з поясом.' },
-  { id:20, name:'Класичні кросівки White', store:'Zara', url:'https://www.zara.com/ua/uk/white-classic-sneakers-p09999888.html', price:1899, oldPrice:2599, cat:'sneakers', image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-26%', colors:['білий'], sizes:['38','39','40'], desc:'Мінімалістичні білі кросівки.' },
-  { id:21, name:'Кросівки Chunky Platform', store:'Bershka', url:'https://www.bershka.com/ua/chunky-platform-sneakers-c0p556677.html', price:2499, oldPrice:null, cat:'sneakers', image:'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['чорний'], sizes:['37','38','39'], desc:'Масивні кросівки на платформі.' },
-  { id:22, name:'Базовий худі Classic', store:'H&M', url:'https://www2.hm.com/uk_ua/productpage.0555666777.html', price:699, oldPrice:999, cat:'hoodies', image:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, discount_text: '-30%', colors:['сірий'], sizes:['S','M','L'], desc:'М\'яке флісове худі.' },
-  { id:23, name:'Оверсайз худі Cozy', store:'Cropp', url:'https://www.cropp.com/ua/uk/oversized-hoodie-8888z-22x', price:999, oldPrice:null, cat:'hoodies', image:'https://images.unsplash.com/photo-1614252339460-e1b1806fb573?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['рожевий'], sizes:['S','M'], desc:'Трендовий оверсайз худі.' },
-  { id:24, name:'Кепка Dad Hat Cotton', store:'Cropp', url:'https://www.cropp.com/ua/uk/dad-hat-cotton-3333c-00x', price:399, oldPrice:null, cat:'accessories', image:'https://images.unsplash.com/photo-1521369909029-2afed882ba54?auto=format&fit=crop&w=400&q=80', isNew:true, discount:false, colors:['синій'], sizes:['One Size'], desc:'Класична кепка.' },
-  { id:25, name:'Сонячні окуляри Square', store:'Mango', url:'https://shop.mango.com/ua/women/sunglasses/square-sunglasses_55667788.html', price:549, oldPrice:799, cat:'accessories', image:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['чорний'], sizes:['One Size'], desc:'Окуляри UV-400.' },
-  { id:26, name:'Шапка-біні Soft', store:'H&M', url:'https://www2.hm.com/uk_ua/productpage.0444555666.html', price:299, oldPrice:449, cat:'accessories', image:'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=400&q=80', isNew:false, discount:true, colors:['кремовий'], sizes:['One Size'], desc:'В\'язана шапка.' },
-];
+  let ALL_PRODUCTS = [];
 
-let currentCategory = 'all';
-let currentSearch = '';
-let currentStore = 'all';
-let currentSort = 'price_asc';
-let favorites = new Set();
+  let currentCategory = 'all';
+  let currentSearch = '';
+  let currentStore = 'all';
+  let currentSort = 'price_asc';
+  let currentGender = 'all';
+  let favorites = new Set();
 
-function renderProducts(products) {
-  const grid = document.getElementById('productsGrid');
-  document.getElementById('resultCount').textContent = products.length + ' товарів';
-  if (!products.length) {
-    grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><h3>Нічого не знайдено</h3><p>Спробуй інший запит або категорію</p></div>';
-    return;
+  /* --- КОД ДЛЯ АВТОРИЗАЦІЇ ТА ПРОФІЛЮ --- */
+  let currentUser = null;
+  let authMode = 'login';
+  const API_URL = 'http://127.0.0.1:5000/api';
+
+  async function loadProductsFromDB() {
+    try {
+      const response = await fetch(API_URL + '/products');
+      const data = await response.json();
+
+      ALL_PRODUCTS = data.map(p => ({
+        ...p,
+        colors: p.colors ? p.colors.split(',') : [],
+        sizes: p.sizes ? p.sizes.split(',') : []
+      }));
+
+      applyFilters();
+    } catch (error) {
+      console.error('Помилка завантаження товарів:', error);
+      document.getElementById('productsGrid').innerHTML = '<div class="empty-state"><h3>Помилка з\'єднання з сервером (Flask працює?)</h3></div>';
+    }
   }
-  grid.innerHTML = products.map(p => {
-    const isFav = favorites.has(p.id);
-    return '<div class="product-card fade-in" onclick="openModal(' + p.id + ')">' +
-      '<div style="position:relative;">' +
-      '<img src="' + p.image + '" alt="' + p.name + '" class="product-image" loading="lazy">' +
-      (p.discount_text ? '<div class="product-badge sale">' + p.discount_text + '</div>' : '') +
-      (p.isNew ? '<div class="product-badge new" style="' + (p.discount_text ? 'top:44px;' : '') + '">NEW</div>' : '') +
-      '<div class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFav(event,' + p.id + ')">' + (isFav ? '❤️' : '🤍') + '</div>' +
-      '</div>' +
-      '<div class="product-info">' +
-      '<div class="product-store">' + p.store + '</div>' +
-      '<div class="product-name">' + p.name + '</div>' +
-      '<div class="product-meta">' +
-      '<div class="price-block">' +
-      '<div class="price-current">' + p.price.toLocaleString('uk') + ' ₴</div>' +
-      (p.oldPrice ? '<div class="price-old">' + p.oldPrice.toLocaleString('uk') + ' ₴</div>' : '') +
-      '</div>' +
-      '<a href="' + p.url + '" target="_blank" class="buy-btn" onclick="event.stopPropagation();">Купити</a>' +
-      '</div></div></div>';
-  }).join('');
-}
 
-function applyFilters() {
-  let filtered = ALL_PRODUCTS.filter(p => {
-    const matchCat = currentCategory === 'all' || p.cat === currentCategory;
-    const matchSearch = !currentSearch || p.name.toLowerCase().includes(currentSearch.toLowerCase()) || p.store.toLowerCase().includes(currentSearch.toLowerCase());
-    const matchStore = currentStore === 'all' || p.store === currentStore;
-    return matchCat && matchSearch && matchStore;
-  });
-  if (currentSort === 'price_asc') filtered.sort((a, b) => a.price - b.price);
-  else if (currentSort === 'price_desc') filtered.sort((a, b) => b.price - a.price);
-  else if (currentSort === 'discount') {
-      filtered.sort((a, b) => {
-          const discountA = a.discount_text ? parseInt(a.discount_text.replace('-', '').replace('%', '')) : 0;
-          const discountB = b.discount_text ? parseInt(b.discount_text.replace('-', '').replace('%', '')) : 0;
-          return discountB - discountA;
+  function openAuthModal(mode) {
+    document.getElementById('authModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    switchAuthTab(mode);
+  }
+
+  function closeAuthModalDirect() {
+    document.getElementById('authModal').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('authForm').reset();
+  }
+
+  function closeAuthModal(e) {
+    if (e.target === document.getElementById('authModal')) closeAuthModalDirect();
+  }
+
+  function switchAuthTab(mode) {
+    authMode = mode;
+    document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+    document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+
+    const usernameInput = document.getElementById('authUsername');
+    const submitBtn = document.getElementById('authSubmitBtn');
+
+    if (mode === 'register') {
+      usernameInput.style.display = 'block';
+      usernameInput.required = true;
+      submitBtn.textContent = 'Зареєструватися';
+    } else {
+      usernameInput.style.display = 'none';
+      usernameInput.required = false;
+      submitBtn.textContent = 'Увійти';
+    }
+  }
+
+  async function submitAuth(e) {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+    const username = document.getElementById('authUsername').value;
+
+    const endpoint = authMode === 'login' ? '/login' : '/register';
+    const payload = authMode === 'login' ? { email, password } : { username, email, password };
+
+    try {
+      const response = await fetch(API_URL + endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showToast(data.message);
+        if (authMode === 'login') {
+          currentUser = data.user;
+          updateNavUI();
+          closeAuthModalDirect();
+        } else {
+          switchAuthTab('login');
+        }
+      } else {
+        showToast('Помилка: ' + data.message);
+      }
+    } catch (error) {
+      console.error('Auth error:', error);
+      showToast('Помилка з\'єднання з сервером.');
+    }
   }
-  else if (currentSort === 'new') filtered.sort((a, b) => b.isNew - a.isNew);
-  renderProducts(filtered);
-}
 
-function filterCategory(cat, chipEl, catCardEl) {
-  currentCategory = cat;
-  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-  if (chipEl) chipEl.classList.add('active');
-  if (catCardEl) catCardEl.classList.add('active');
+  function updateNavUI() {
+    const navAuth = document.getElementById('navAuth');
+    if (currentUser) {
+      navAuth.innerHTML = `
+        <button class="btn-outline" onclick="logout()">Вийти</button>
+        <button class="btn-orange" onclick="openProfileModal()">Профіль</button>
+      `;
+    } else {
+      navAuth.innerHTML = `
+        <button class="btn-outline" onclick="openAuthModal('login')">Увійти</button>
+        <button class="btn-orange" onclick="openAuthModal('register')">Реєстрація</button>
+      `;
+    }
+  }
 
-  const catNames = { all: '', tshirts: '— Футболки/Поло', jeans: '— Джинси', jackets: '— Куртки', dresses: '— Сукні', sneakers: '— Взуття', hoodies: '— Худі', accessories: '— Аксесуари' };
-  document.getElementById('catTitle').textContent = catNames[cat] || '';
-  applyFilters();
-}
+  function logout() {
+    currentUser = null;
+    updateNavUI();
+    showToast('Ви вийшли з акаунта');
+  }
 
-function handleSearch() {
-  currentSearch = document.getElementById('searchInput').value;
-  applyFilters();
-}
+  function openProfileModal() {
+    document.getElementById('profUsername').textContent = currentUser.username;
+    document.getElementById('profileModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
 
-function handleSort() {
-  currentSort = document.getElementById('sortSelect').value;
-  applyFilters();
-}
+  function closeProfileModalDirect() {
+    document.getElementById('profileModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-function handleStoreFilter() {
-  currentStore = document.getElementById('storeSelect').value;
-  applyFilters();
-}
+  function closeProfileModalEvent(e) {
+    if (e.target === document.getElementById('profileModal')) {
+      closeProfileModalDirect();
+    }
+  }
 
-function filterStore(storeId) {
-  currentStore = storeId;
-  document.getElementById('storeSelect').value = storeId;
-  document.querySelectorAll('.store-card').forEach(c => c.classList.remove('active'));
-  if (storeId !== 'all') {
-    document.querySelectorAll('.store-card').forEach(c => {
-      if (c.dataset.store === storeId) c.classList.add('active');
+  function addToHistory(productName) {
+    const list = document.getElementById('historyList');
+    if (list.querySelector('p')) list.innerHTML = '';
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.textContent = productName;
+    list.prepend(item);
+  }
+
+  function filterGender(gender, btnEl) {
+    currentGender = gender;
+    document.querySelectorAll('.gender-btn').forEach(btn => btn.classList.remove('active'));
+    btnEl.classList.add('active');
+    applyFilters();
+  }
+
+  function renderProducts(products) {
+    const grid = document.getElementById('productsGrid');
+    document.getElementById('resultCount').textContent = products.length + ' товарів';
+    if (!products.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><h3>Нічого не знайдено</h3><p>Спробуй інший запит або категорію</p></div>';
+      return;
+    }
+    grid.innerHTML = products.map(p => {
+      const isFav = favorites.has(p.id);
+      return '<div class="product-card fade-in" onclick="openModal(' + p.id + ')">' +
+              '<div style="position:relative;">' +
+              '<img src="' + p.image + '" alt="' + p.name + '" class="product-image" loading="lazy">' +
+              (p.discount_text ? '<div class="product-badge sale">' + p.discount_text + '</div>' : '') +
+              (p.isNew ? '<div class="product-badge new" style="' + (p.discount_text ? 'top:44px;' : '') + '">NEW</div>' : '') +
+              '<div class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFav(event,' + p.id + ')">' + (isFav ? '❤️' : '🤍') + '</div>' +
+              '</div>' +
+              '<div class="product-info">' +
+              '<div class="product-store">' + p.store + '</div>' +
+              '<div class="product-name">' + p.name + '</div>' +
+              '<div class="product-meta">' +
+              '<div class="price-block">' +
+              '<div class="price-current">' + p.price.toLocaleString('uk') + ' ₴</div>' +
+              (p.oldPrice ? '<div class="price-old">' + p.oldPrice.toLocaleString('uk') + ' ₴</div>' : '') +
+              '</div>' +
+              '<a href="' + p.url + '" target="_blank" class="buy-btn" onclick="event.stopPropagation();">Купити</a>' +
+              '</div></div></div>';
+    }).join('');
+  }
+
+  function applyFilters() {
+    let filtered = ALL_PRODUCTS.filter(p => {
+      const matchCat = currentCategory === 'all' || p.cat === currentCategory;
+      const matchSearch = !currentSearch || p.name.toLowerCase().includes(currentSearch.toLowerCase()) || p.store.toLowerCase().includes(currentSearch.toLowerCase());
+      const matchStore = currentStore === 'all' || p.store === currentStore;
+
+      const itemGender = p.gender || 'unisex';
+      const matchGender = currentGender === 'all' || itemGender === currentGender || itemGender === 'unisex';
+
+      return matchCat && matchSearch && matchStore && matchGender;
     });
+
+    if (currentSort === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+    else if (currentSort === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+    else if (currentSort === 'discount') {
+      filtered.sort((a, b) => {
+        const discountA = a.discount_text ? parseInt(a.discount_text.replace('-', '').replace('%', '')) : 0;
+        const discountB = b.discount_text ? parseInt(b.discount_text.replace('-', '').replace('%', '')) : 0;
+        return discountB - discountA;
+      });
+    } else if (currentSort === 'new') filtered.sort((a, b) => b.isNew - a.isNew);
+
+    renderProducts(filtered);
   }
-  applyFilters();
-}
 
-function toggleFav(e, id) {
-  e.stopPropagation();
-  e.preventDefault();
-  if (favorites.has(id)) { favorites.delete(id); showToast('Видалено з улюблених'); }
-  else { favorites.add(id); showToast('❤️ Додано до улюблених!'); }
-  applyFilters();
-}
+  function filterCategory(cat, chipEl, catCardEl) {
+    currentCategory = cat;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+    if (chipEl) chipEl.classList.add('active');
+    if (catCardEl) catCardEl.classList.add('active');
 
-function openModal(id) {
-  const p = ALL_PRODUCTS.find(x => x.id === id);
-  const similar = ALL_PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => a.price - b.price).slice(0, 3);
-  document.getElementById('modalBody').innerHTML =
-    '<img src="' + p.image + '" alt="' + p.name + '" class="modal-image">' +
-    '<div class="modal-store">' + p.store + '</div>' +
-    '<div class="modal-name">' + p.name + '</div>' +
-    '<div class="modal-price-row">' +
-    '<div class="modal-price">' + p.price.toLocaleString('uk') + ' ₴</div>' +
-    (p.oldPrice ? '<div class="modal-old-price">' + p.oldPrice.toLocaleString('uk') + ' ₴</div>' : '') +
-    (p.discount_text ? '<div class="modal-discount">' + p.discount_text + '</div>' : '') +
-    '</div>' +
-    '<div class="modal-tags">' +
-    (p.colors || []).map(c => '<span class="modal-tag"> ' + c + '</span>').join('') +
-    (p.sizes || []).slice(0, 5).map(s => '<span class="modal-tag">' + s + '</span>').join('') +
-    '</div>' +
-    '<div class="modal-desc">' + p.desc + '</div>' +
-    '<div class="modal-actions">' +
-    '<a href="' + p.url + '" target="_blank" class="modal-buy" onclick="closeModalDirect()">Перейти в магазин</a>' +
-    '<button class="modal-save" onclick="toggleFav(event,' + p.id + ')">' + (favorites.has(p.id) ? '❤️ Зберегти' : '🤍 Зберегти') + '</button>' +
-    '</div>' +
-    (similar.length ? '<div class="compare-table"><div class="compare-title">Схожий одяг від інших магазинів</div>' +
-      '<div class="compare-row best"><span class="compare-store-name">' + p.store + ' (поточний)</span><span class="compare-price">' + p.price.toLocaleString('uk') + ' ₴</span></div>' +
-      similar.map(s => '<div class="compare-row" onclick="openModal(' + s.id + '); closeModalDirect();" style="cursor:pointer;"><span class="compare-store-name">' + s.store + ' — ' + s.name.substring(0, 25) + '...</span><span class="compare-price" style="color:var(--white)">' + s.price.toLocaleString('uk') + ' ₴</span></div>').join('') +
-      '</div>' : '');
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+    const catNames = { all: '', tshirts: '— Футболки/Поло', jeans: '— Джинси', jackets: '— Куртки', dresses: '— Сукні', sneakers: '— Взуття', hoodies: '— Худі', pants: '— Штани', accessories: '— Аксесуари' };
+    document.getElementById('catTitle').textContent = catNames[cat] || '';
+    applyFilters();
+  }
 
-function closeModal(e) {
-  if (e.target === document.getElementById('modal')) closeModalDirect();
-}
+  function handleSearch() {
+    currentSearch = document.getElementById('searchInput').value;
+    applyFilters();
+  }
 
-function closeModalDirect() {
-  document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
+  function handleSort() {
+    currentSort = document.getElementById('sortSelect').value;
+    applyFilters();
+  }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
+  function handleStoreFilter() {
+    currentStore = document.getElementById('storeSelect').value;
+    applyFilters();
+  }
 
-function renderStores() {
-  document.getElementById('storesGrid').innerHTML = STORES.map(s =>
-    '<div class="store-card" data-store="' + s.id + '" onclick="filterStore(\'' + s.id + '\')">' +
-    '<div class="store-logo">' + s.logo + '</div>' +
-    '<div class="store-name">' + s.name + '</div>' +
-    '<div class="store-count">' + s.count.toLocaleString('uk') + ' товарів</div>' +
-    '</div>'
-  ).join('');
-}
+  function filterStore(storeId) {
+    currentStore = storeId;
+    document.getElementById('storeSelect').value = storeId;
+    document.querySelectorAll('.store-card').forEach(c => c.classList.remove('active'));
+    if (storeId !== 'all') {
+      document.querySelectorAll('.store-card').forEach(c => {
+        if (c.dataset.store === storeId) c.classList.add('active');
+      });
+    }
+    applyFilters();
+  }
 
-document.getElementById('searchInput').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') handleSearch();
-});
+  function toggleFav(e, id) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (favorites.has(id)) {
+      favorites.delete(id);
+      showToast('Видалено з улюблених');
+    } else {
+      favorites.add(id);
+      showToast('❤️ Додано до улюблених!');
+    }
+    applyFilters();
+  }
 
-let lastScrollTop = 0;
-const searchSection = document.querySelector('.search-section');
+  function openModal(id) {
+    const p = ALL_PRODUCTS.find(x => x.id === id);
 
-window.addEventListener('scroll', () => {
-  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (currentUser) addToHistory(p.name);
 
-  if (scrollTop > 120) {
-    if (scrollTop > lastScrollTop) {
-      searchSection.classList.add('scroll-down');
+    const similar = ALL_PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => a.price - b.price).slice(0, 3);
+    document.getElementById('modalBody').innerHTML =
+            '<img src="' + p.image + '" alt="' + p.name + '" class="modal-image">' +
+            '<div class="modal-store">' + p.store + '</div>' +
+            '<div class="modal-name">' + p.name + '</div>' +
+            '<div class="modal-price-row">' +
+            '<div class="modal-price">' + p.price.toLocaleString('uk') + ' ₴</div>' +
+            (p.oldPrice ? '<div class="modal-old-price">' + p.oldPrice.toLocaleString('uk') + ' ₴</div>' : '') +
+            (p.discount_text ? '<div class="modal-discount">' + p.discount_text + '</div>' : '') +
+            '</div>' +
+            '<div class="modal-tags">' +
+            (p.colors || []).map(c => '<span class="modal-tag"> ' + c + '</span>').join('') +
+            (p.sizes || []).slice(0, 5).map(s => '<span class="modal-tag">' + s + '</span>').join('') +
+            '</div>' +
+            '<div class="modal-desc">' + p.desc + '</div>' +
+            '<div class="modal-actions">' +
+            '<a href="' + p.url + '" target="_blank" class="modal-buy" onclick="closeModalDirect()">Перейти в магазин</a>' +
+            '<button class="modal-save" onclick="toggleFav(event,' + p.id + ')">' + (favorites.has(p.id) ? '❤️ Зберегти' : '🤍 Зберегти') + '</button>' +
+            '</div>' +
+            (similar.length ? '<div class="compare-table"><div class="compare-title">Схожий одяг від інших магазинів</div>' +
+                    '<div class="compare-row best"><span class="compare-store-name">' + p.store + ' (поточний)</span><span class="compare-price">' + p.price.toLocaleString('uk') + ' ₴</span></div>' +
+                    similar.map(s => '<div class="compare-row" onclick="openModal(' + s.id + '); closeModalDirect();" style="cursor:pointer;"><span class="compare-store-name">' + s.store + ' — ' + s.name.substring(0, 25) + '...</span><span class="compare-price" style="color:var(--white)">' + s.price.toLocaleString('uk') + ' ₴</span></div>').join('') +
+                    '</div>' : '');
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModalDirect() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) closeModalDirect();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function renderStores() {
+    document.getElementById('storesGrid').innerHTML = STORES.map(s =>
+            '<div class="store-card" data-store="' + s.id + '" onclick="filterStore(\'' + s.id + '\')">' +
+            '<div class="store-logo">' + s.logo + '</div>' +
+            '<div class="store-name">' + s.name + '</div>' +
+            '<div class="store-count">' + s.count.toLocaleString('uk') + ' товарів</div>' +
+            '</div>'
+    ).join('');
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') handleSearch();
+  });
+
+  let lastScrollTop = 0;
+  const searchSection = document.querySelector('.search-section');
+
+  window.addEventListener('scroll', () => {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 120) {
+      if (scrollTop > lastScrollTop) {
+        searchSection.classList.add('scroll-down');
+      } else {
+        searchSection.classList.remove('scroll-down');
+      }
     } else {
       searchSection.classList.remove('scroll-down');
     }
-  } else {
-    searchSection.classList.remove('scroll-down');
-  }
+    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  });
 
-  lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-});
+  renderStores();
 
-renderStores();
-applyFilters();
+  loadProductsFromDB();
 </script>
 </body>
 </html>
